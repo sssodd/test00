@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Miya｜小膳香 KOL 專屬腳本</title>
+<style>
+  :root {
+    --primary: #D97706;
+    --dark: #78350F;
+    --light: #FEF3C7;
+    --bg: #FFFBF2;
+    --accent: #E8B04C;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+    color: #fff;
+    padding: 44px 32px 40px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 8px 26px rgba(0,0,0,.12);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -80px; bottom: -80px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  header.hero::before {
+    content: "📔";
+    position: absolute;
+    left: -20px; top: -30px;
+    font-size: 160px;
+    opacity: .08;
+    transform: rotate(-12deg);
+  }
+  .hero .brand-line {
+    font-size: 13px; letter-spacing: 3px; opacity: .85; margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: 34px; margin: 6px 0 6px; line-height: 1.2;
+  }
+  .hero .angle {
+    font-size: 17px; font-weight: 500; opacity: .95; margin-bottom: 16px;
+  }
+  .kol-info {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+    position: relative; z-index: 2;
+  }
+  .kol-info .chip {
+    background: rgba(255,255,255,.2);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .kol-info .chip strong { font-weight: 700; margin-right: 4px; }
+
+  /* Intro note */
+  .intro-note {
+    background: var(--light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .intro-note strong { color: var(--primary); }
+
+  /* Card */
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.03);
+  }
+  section.card h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light);
+  }
+  section.card h3 {
+    margin: 22px 0 10px;
+    font-size: 17px;
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+  }
+  section.card p { margin: 8px 0; font-size: 15px; }
+
+  /* Scenes */
+  .scene {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .scene.owner-scene {
+    background: linear-gradient(90deg, #fff8e6 0%, #fafafa 40%);
+    border-left: 4px solid var(--accent);
+  }
+  .scene h4 {
+    margin: 0 0 10px; font-size: 15.5px; color: var(--dark);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .scene h4 .owner-tag {
+    font-size: 11.5px;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .scene h4 .edu-tag {
+    font-size: 11.5px;
+    background: #10B981;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .scene h4 .self-tag {
+    font-size: 11.5px;
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .scene-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .scene-row .label {
+    color: var(--primary); font-weight: 700; font-size: 13px;
+    padding-top: 2px;
+  }
+  .scene-row .value.vo { font-style: italic; color: #333; }
+  .scene-row .value.caption {
+    color: var(--primary); font-weight: 600;
+    background: var(--light);
+    padding: 6px 10px; border-radius: 6px;
+    display: inline-block;
+  }
+  .scene-row .value.dialogue {
+    background: #fff;
+    border: 1px dashed var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #4B2E00;
+    font-weight: 500;
+  }
+  .scene-row .value.slot {
+    background: #FDF6E7;
+    border: 2px dashed var(--primary);
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Must-include highlight box (for Reels-level promo requirement) */
+  .promo-must {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 10px 0 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--dark);
+  }
+  .promo-must strong { color: var(--primary); }
+  .promo-must .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Stories */
+  .story-card {
+    background: linear-gradient(160deg, var(--primary), var(--dark));
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .story-card h4 {
+    margin: 0 0 12px; font-size: 16px;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    padding-bottom: 8px;
+  }
+  .story-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px; margin: 8px 0;
+    font-size: 14px; line-height: 1.7;
+  }
+  .story-row .label {
+    font-weight: 700; font-size: 12.5px;
+    opacity: .85; letter-spacing: 1px;
+  }
+  .story-row .value.story-text {
+    background: rgba(255,255,255,.12);
+    padding: 8px 12px; border-radius: 8px;
+  }
+  .story-row .value.must { font-size: 13px; opacity: .9; }
+
+  /* Hashtag chips */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tag {
+    background: var(--light); color: var(--dark);
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500;
+  }
+
+  /* Dish menu */
+  .dish-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .dish-group h3 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    color: var(--dark);
+    border-left: none;
+    padding-left: 0;
+  }
+  .dish-group .sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .dish-tags {
+    display: flex; flex-wrap: wrap; gap: 7px;
+  }
+  .dish-tag {
+    background: var(--light);
+    color: var(--dark);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .dish-tag.part {
+    background: #fff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+  }
+  .dish-tag.soup {
+    background: linear-gradient(90deg, #FFE5E5 0%, #FFF0E0 100%);
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+  }
+  .dish-tag.seafood,
+  .dish-tag.new-item {
+    background: #E0F2FE;
+    color: #075985;
+    border: 1px solid #BAE6FD;
+  }
+  .new-legend {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted);
+    margin: 10px 0 4px;
+  }
+  .new-legend .swatch {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 4px;
+    background: #E0F2FE; border: 1px solid #BAE6FD;
+  }
+  .dish-value-bar {
+    margin-top: 14px;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, var(--accent) 0%, #D89431 100%);
+    color: #fff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    box-shadow: 0 2px 10px rgba(232,176,76,.25);
+  }
+  .dish-value-bar .label { opacity: .95; font-weight: 500; }
+  .dish-value-bar .amount {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  /* Notice list */
+  .notice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .notice-list li {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .notice-list li strong { color: var(--primary); }
+
+  /* Danger banner (forbidden words) */
+  .forbidden-list {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .forbidden-list h4 {
+    margin: 0 0 8px; font-size: 14.5px; color: #991b1b;
+  }
+  .forbidden-list ul {
+    margin: 0; padding-left: 20px;
+    font-size: 13.5px; color: #7f1d1d; line-height: 1.8;
+  }
+
+  /* Algo note (campaign-specific) */
+  .algo-note {
+    background: #f0fdf4; border: 1px solid #86efac;
+    padding: 14px 18px; border-radius: 10px;
+    font-size: 14px; color: #14532d; margin-top: 10px;
+  }
+  .algo-note strong { color: #15803d; }
+
+  /* Footer */
+  footer {
+    text-align: center; font-size: 13px;
+    color: var(--muted); padding: 24px 0 0;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 22px 30px; }
+    .hero h1 { font-size: 26px; }
+    section.card { padding: 20px 18px; }
+    section.card h2 { font-size: 19px; }
+    .scene-row, .story-row { grid-template-columns: 1fr; gap: 2px; }
+    .scene-row .label, .story-row .label { margin-top: 6px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    section.card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-line">小膳香 × KOL 專屬腳本</div>
+    <h1>Hi Miya 👋</h1>
+    <div class="angle">📔 反邏輯日記篇｜35 度也要吃麻辣</div>
+    <div class="kol-info">
+      <span class="chip"><strong>店家 Tag：</strong>@twxsx</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro-note">
+    <strong>親愛的 Miya：</strong>這是為你量身訂製的專屬腳本，走「反邏輯日記」切角——「明明不該吃，但我有理由。」整支 Reels 主線是心理 OS 式的自嘲，以下為建議版，你的獨特風格才是主角，所有台詞都可依你的節奏自由改寫。拍攝前如有疑問隨時 line 我們。
+  </div>
+
+  <!-- 體驗菜品 -->
+  <section class="card">
+    <h2>🍲 KOL 體驗菜品</h2>
+    <p style="color: var(--muted); font-size: 14px;">此次合作提供 2 人份餐點，以下為完整體驗菜品內容。<br><strong style="color: var(--primary);">所有菜品都需入鏡，但不需要逐一介紹。</strong></p>
+    <p class="new-legend"><span class="swatch"></span>藍色標示為<strong style="color:#075985;">新品</strong>，歡迎優先介紹推薦。</p>
+
+    <div class="dish-group">
+      <h3>🔥 湯底</h3>
+      <div class="dish-tags">
+        <span class="dish-tag soup">麻辣／酸菜酥肉鍋 鴛鴦鍋</span>
+      </div>
+    </div>
+
+    <div class="dish-group">
+      <h3>🥢 菜品</h3>
+      <div class="dish-tags">
+        <span class="dish-tag new-item">鵝胗</span>
+        <span class="dish-tag">大刀腰片</span>
+        <span class="dish-tag">紅湯三脆</span>
+        <span class="dish-tag new-item">脆牛胸牛肉丸</span>
+        <span class="dish-tag new-item">綠竹筍</span>
+        <span class="dish-tag">手工自製豆花</span>
+        <span class="dish-tag">花生苗</span>
+        <span class="dish-tag">千絲土豆絲</span>
+        <span class="dish-tag">豌豆尖</span>
+      </div>
+    </div>
+
+    <div class="dish-group">
+      <h3>🐟 海鮮</h3>
+      <div class="dish-tags">
+        <span class="dish-tag new-item">黑魚片</span>
+        <span class="dish-tag new-item">豆腐魚</span>
+      </div>
+    </div>
+
+    <div class="dish-group">
+      <h3>🥩 溫體牛 <span class="sub">共 10 種部位，依當日供應由現場人員引導挑選一種</span></h3>
+      <div class="dish-tags">
+        <span class="dish-tag part">雪花牛</span>
+        <span class="dish-tag part">吊龍</span>
+        <span class="dish-tag part">吊龍伴</span>
+        <span class="dish-tag part">橫隔膜</span>
+        <span class="dish-tag part">三花趾</span>
+        <span class="dish-tag part">五花趾</span>
+        <span class="dish-tag part">嫩肉</span>
+        <span class="dish-tag part">二層肉</span>
+        <span class="dish-tag part">脖仁</span>
+        <span class="dish-tag part">老饕肉</span>
+      </div>
+    </div>
+
+    <div class="dish-value-bar">
+      <span class="label">菜品總價值</span>
+      <span class="amount">約 NT$ 2,800</span>
+    </div>
+  </section>
+
+  <!-- Reels -->
+  <section class="card">
+    <h2>🎬 Reels 分鏡腳本</h2>
+    <p style="color: var(--muted); font-size: 14px;">直式 9:16｜含字幕＋音訊｜節奏由 KOL 自行掌握｜音樂建議：日記風輕鬆 BGM，無強節奏感<br><strong style="color: var(--primary);">所有菜品都需入鏡，但不需要逐一介紹。</strong></p>
+
+    <div class="promo-must">
+      <span class="badge">必帶 CTA</span><strong>本支 Reels 必須帶到一次福利資訊：</strong>「21:30 後憑大小巨蛋活動票根・免一成服務費（至 2026/6/30 止）」。<br>
+      呈現方式（OS／字幕／對白／畫面標註皆可）與出現幕次，由你自由發揮，以下腳本第 7 幕已為你預留一個合適位置作為參考，也歡迎調整至更自然的位置。
+    </div>
+
+    <div class="scene">
+      <h4>【第 1 幕】反邏輯開場 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">麻辣紅湯翻滾特寫，蒸氣慢動作</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「今天 35 度，我朋友說我瘋了。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">35℃ · 吃麻辣鍋</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 2 幕】我有理由 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">Miya 無表情切反應／或只拍手部拿筷子的沉默動作（入鏡與否皆可）</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「我有理由。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">理由？</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 3 幕】理由一・吊龍（Miya 自選） <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value slot">吊龍近拍擺盤 → 翻盤不掉特寫 → 下鍋現涮 → 夾起入口</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「理由一：溫體牛，翻盤不掉。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">吊龍 · 翻盤不掉＝未經冷凍</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 4 幕】理由二・脆牛胸牛肉丸 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">手工脆牛胸牛肉丸爆汁 slow motion → 入口反應</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「理由二：手工的，咬下去會噴汁。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">手工脆牛胸牛肉丸 · 爆汁</span></div>
+    </div>
+
+    <div class="scene owner-scene">
+      <h4>【第 5 幕】老闆教黑魚片 <span class="owner-tag">老闆入鏡</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">老闆走過來現場示範黑魚片下鍋，Miya 在旁看／問</span></div>
+      <div class="scene-row"><span class="label">對白</span><span class="value dialogue">老闆：「7 秒撈起來剛好。」<br>Miya：「7 秒？這麼準？」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">黑魚片 · 下鍋 7 秒</span></div>
+      <div class="scene-row"><span class="label">提醒</span><span class="value" style="color:#991b1b; font-size:13.5px;">老闆語氣自然親切即可，避免「貴賓伺候」感。時間點「7 秒」為範例，實際以當日老闆示範為準。</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 6 幕】理由三・一餐雙享 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">黑魚片入口反應</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「理由三：酸菜魚、麻辣鍋——同一餐，兩種都吃到了。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">酸菜鍋 × 麻辣鍋 · 一餐雙享</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 7 幕】理由四・票根福利 <span class="self-tag">Miya 獨角</span><span class="edu-tag">必帶 CTA</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value slot">建議：Miya 拿出票根 or 指向活動資訊 or 店內 menu／告示（呈現方式自由）</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">範例（可自由改寫）：「理由四：看完表演過來，21:30 後憑票根還能免一成。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">憑大小巨蛋票根 · 免一成（至 2026/6/30）</span></div>
+      <div class="scene-row"><span class="label">提醒</span><span class="value" style="color:#991b1b; font-size:13.5px;">本幕為「必帶 CTA」位置，位置可移動（第 1～9 幕任一處），呈現方式不限 OS／字幕／對白／畫面標註，重點是福利資訊必須在 Reels 內出現一次。</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 8 幕】氣味／溫度對比 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">眼鏡起霧 or 拭汗笑場 or 蒸氣裊裊中的放鬆反應</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「外面 35 度是折磨。裡面 35 度是享受。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">室內 35℃ · 但這次是開心的</span></div>
+    </div>
+
+    <div class="scene">
+      <h4>【第 9 幕】收尾 <span class="self-tag">Miya 獨角</span></h4>
+      <div class="scene-row"><span class="label">畫面</span><span class="value">滿足笑場 or 夾肉特寫 or 盤子空掉</span></div>
+      <div class="scene-row"><span class="label">口白</span><span class="value vo">「這就是我的理由。」</span></div>
+      <div class="scene-row"><span class="label">字幕</span><span class="value caption">小膳香 · 東區 · 營業至 02:00</span></div>
+    </div>
+  </section>
+
+  <!-- IG 內文必帶元素 -->
+  <section class="card">
+    <h2>📝 IG 內文必帶元素</h2>
+    <p style="color: var(--muted); font-size: 14px;">貼文主題與文筆由 KOL 自由發揮；以下為必須帶到的元素。</p>
+    <ul class="notice-list">
+      <li>▪️ <strong>必 Tag：</strong>@twxsx</li>
+      <li>▪️ <strong>必放位置資訊：</strong>📍 小膳香・大小巨蛋步行圈（東區）</li>
+      <li>▪️ <strong>必放營業時間：</strong>🕐 營業至凌晨 02:00</li>
+      <li>▪️ <strong>必放福利訊息：</strong>🎤「與你同樂」活動｜即日起至 <strong>2026 年 6 月 30 日前</strong>，每日 <strong>21:30 後</strong>憑大小巨蛋活動票根消費，即享 <strong>免收一成服務費</strong> 優惠。</li>
+      <li>▪️ <strong>必用指定 Hashtag：</strong>僅使用下方 5 個，不加其他</li>
+    </ul>
+  </section>
+
+  <!-- Stories -->
+  <section class="card">
+    <h2>📱 Story 2 則建議</h2>
+    <p style="color: var(--muted); font-size: 14px;">兩則皆與 Reels 發佈同時 PO。</p>
+
+    <div class="story-card">
+      <h4>Story ①｜反邏輯日記 Day</h4>
+      <div class="story-row"><span class="label">畫面建議</span><span class="value">店外日頭／自己汗顏切片 → 麻辣鍋特寫過渡</span></div>
+      <div class="story-row"><span class="label">文字內容</span><span class="value story-text">35 度的反邏輯日記 📔</span></div>
+      <div class="story-row"><span class="label">互動貼紙</span><span class="value must">投票：「我瘋了嗎？」<br>選項：瘋了 / 你一定有理由</span></div>
+      <div class="story-row"><span class="label">必含元素</span><span class="value must">📍 位置 tag｜@twxsx｜時間戳記</span></div>
+    </div>
+
+    <div class="story-card">
+      <h4>Story ②｜這就是我的理由</h4>
+      <div class="story-row"><span class="label">畫面建議</span><span class="value">牛肉丸／黑魚片／吊龍入口特寫 or Reels 結尾切片</span></div>
+      <div class="story-row"><span class="label">文字內容</span><span class="value story-text">這就是我的理由</span></div>
+      <div class="story-row"><span class="label">CTA 貼紙</span><span class="value must">「你的理由在哪？」</span></div>
+      <div class="story-row"><span class="label">⭐ 必放</span><span class="value must"><strong>訂位連結貼紙</strong>（連結將於發佈當天另行提供）</span></div>
+      <div class="story-row"><span class="label">必含元素</span><span class="value must">憑大小巨蛋活動票根・免一成服務費（至 2026/6/30 止）｜@twxsx</span></div>
+    </div>
+  </section>
+
+  <!-- Hashtags -->
+  <section class="card">
+    <h2>🏷️ 指定 Hashtag（僅 5 個・IG 政策上限）</h2>
+    <div class="tag-row">
+      <span class="tag">#小膳香</span>
+      <span class="tag">#大巨蛋美食</span>
+      <span class="tag">#小巨蛋美食</span>
+      <span class="tag">#東區美食</span>
+      <span class="tag">#東區麻辣鍋</span>
+    </div>
+  </section>
+
+  <!-- 用詞規範提醒 -->
+  <section class="card">
+    <h2>⚠️ 用詞規範提醒</h2>
+    <p style="color: var(--muted); font-size: 14px;">以下為容易引發反感或炎上的用詞／敘事，請全面避開。</p>
+    <div class="forbidden-list">
+      <h4>🚫 過度煽動・套路語</h4>
+      <ul>
+        <li>天花板</li>
+        <li>你絕對不能錯過</li>
+        <li>你知不知道</li>
+        <li>自己點就懂</li>
+        <li>必吃 / 必收 / 必朝聖（類似疲勞語）</li>
+      </ul>
+    </div>
+    <div class="forbidden-list" style="margin-top:10px;">
+      <h4>🚫 中國關聯敘事</h4>
+      <ul>
+        <li>避免「全中國XX」「大陸XX」等比較句</li>
+        <li>避免將兩岸飲食文化做對比式行銷</li>
+      </ul>
+    </div>
+    <div class="forbidden-list" style="margin-top:10px;">
+      <h4>🚫 特權感敘事</h4>
+      <ul>
+        <li>老闆特別招待我／親自伺候／VIP 服務</li>
+        <li>任何會讓其他客人覺得「只有 KOL 才享有」的描寫</li>
+      </ul>
+    </div>
+    <div class="forbidden-list" style="margin-top:10px;">
+      <h4>🚫 酒品露出</h4>
+      <ul>
+        <li>畫面：不特寫瓶身、酒標、液體倒酒動作</li>
+        <li>文字／字幕／口白：不出現「酒／白酒／高粱／喝一杯」等字</li>
+        <li>統一以「乾了／乾杯／碰一下」代替</li>
+      </ul>
+    </div>
+    <div class="forbidden-list" style="margin-top:10px;">
+      <h4>🚫 誇大不實的物理描述</h4>
+      <ul>
+        <li>避免把視覺現象跟品質畫等號（例：翻盤不掉 ≠ 剛切；翻盤不掉＝沒冷凍過）</li>
+        <li>任何食安／新鮮度宣稱須精準，避免後續被抓包反噬</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 注意事項 -->
+  <section class="card">
+    <h2>📋 注意事項</h2>
+    <ul class="notice-list">
+      <li>▪️ 合作前需註冊 KOLNET 平台並填寫基本個資與收款帳戶資訊，僅用於合約開立、勞報處理與稿酬撥付，不作其他用途或外部使用，請放心填寫。</li>
+      <li>▪️ 作品若與本規範不符或差距過大，品牌方有權要求重新製作。</li>
+      <li>▪️ 作品上線後，如品牌方進行廣告投放，背景音樂可能因版權因素遭替換，建議優先使用 <strong>無版權配樂</strong> 以確保後續使用彈性。</li>
+      <li>▪️ KOL 如有任何疑問或突發狀況，請務必 <strong>主動聯繫並提前告知</strong> 官方帳號，以確保合作流程順利進行。</li>
+      <li>▪️ 合作報酬將於作品發佈後隔月 31 日前撥款（遇逢假日順延至上班日撥款）。</li>
+      <li>▪️ 所有與活動相關資訊〔含合約簽署、活動出席提醒、審稿發布、費用結算…〕皆以 KOLNET LINE 官方帳號 <strong>@KOLNET KSTAR</strong> 為唯一溝通窗口！請勿與任何非官方帳號進行額外溝通，以避免誤解或資訊錯誤。</li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 小膳香 KOL 合作案｜<strong style="color: var(--primary);">反邏輯日記・這就是我的理由</strong></p>
+    <p>版本：v1.0　｜　如需調整請於發布前 48 小時回覆。</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
